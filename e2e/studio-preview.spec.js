@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { installSyntheticMic } from './synthetic-mic.js';
+import { stopAutoPreview } from './stop-auto-preview.js';
 
 // 녹음실 미리보기(10/20 대표님): «장면 시작» 옆 «녹음 없이 미리보기»를 누르면 녹음·합성 없이 장면 영상을
 // 소리와 함께 처음부터 보여 주고, 끝나거나 멈추면 «준비됐나요 ?»로 돌아간다. 위 가운데는 장르 이름만(«목소리 녹음» 뺌).
@@ -22,6 +23,7 @@ test.beforeEach(async ({ page }) => {
   await page.locator('#splash').waitFor({ state: 'detached' });
   await page.getByRole('button', { name: 'SF 더빙 시작', exact: true }).click();
   await expect(page.locator('#studio')).toHaveClass(/active/);
+  await stopAutoPreview(page);
 });
 
 test('위 가운데는 장르 이름만이고, «녹음 없이 미리보기»는 마이크 없이 소리와 함께 처음부터 재생하며 멈추면 준비 상태로 돌아간다', async ({ page }) => {

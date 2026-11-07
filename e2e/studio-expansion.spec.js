@@ -49,19 +49,18 @@ for (const origin of ['중앙 카드', '아래 썸네일']) {
     await expect(frame).not.toHaveClass(/is-entering/);
     await expect(frame).toHaveCSS('transform', 'none');
     await expect(page.locator('.studio-entrance')).toHaveCount(0);
-    await expect(page.locator('#clip')).toHaveJSProperty('paused', true);
-    await expect(page.locator('#clip')).toHaveJSProperty('currentTime', 0);
+    await expect(page.locator('#studio')).toHaveAttribute('data-phase', 'previewing');
     await expect(page.locator('#previewBtn')).toBeVisible();
   });
 }
 
-test('움직임 줄이기는 즉시 정지 화면을 표시하고 진입 중 뒤로가기도 정리된다', async ({ page }) => {
+test('움직임 줄이기는 확대 없이 바로 재생 화면을 표시하고 진입 중 뒤로가기도 정리된다', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.locator('#splash').waitFor({ state: 'detached' });
   await page.getByRole('button', { name: 'SF 더빙 시작', exact: true }).click();
   await expect(page.locator('.studio-video-frame')).toHaveCSS('transform', 'none');
-  await expect(page.locator('#clip')).toHaveJSProperty('paused', true);
+  await expect(page.locator('#studio')).toHaveAttribute('data-phase', 'previewing');
   await expect(page.locator('#previewBtn')).toBeVisible();
   await page.goBack();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -71,23 +70,22 @@ test('움직임 줄이기는 즉시 정지 화면을 표시하고 진입 중 뒤
   await expect(page.locator('#studio')).toHaveCount(0);
 });
 
-test('처음엔 대기하고 «녹음 없이 미리보기»는 녹음 없이 장면을 미리 본다(10/20 · 10/25 가운데 단추 없앰)', async ({ page }) => {
+test('들어가면 장면이 소리와 함께 흐르고 5.0초에서 멈추지 않으며, 작은 단추로 멈추면 준비 화면이다(11/7 Bumm님)', async ({ page }) => {
   await page.goto('/');
   await page.locator('#splash').waitFor({ state: 'detached' });
   await page.getByRole('button', { name: 'SF 더빙 시작', exact: true }).click();
   const clip = page.locator('#clip');
   const preview = page.locator('#previewBtn');
   await expect(page.locator('.studio-video-frame')).not.toHaveClass(/is-entering/);
-  await page.waitForTimeout(600);
-  await expect(clip).toHaveJSProperty('currentTime', 0);
-  await expect(clip).toHaveJSProperty('paused', true);
-  await expect(page.locator('.clip-time')).toHaveText('10:00');
-  await expect(preview).toHaveText('녹음 없이 미리보기');
-  await preview.click();
   await expect.poll(() => clip.evaluate(v => !v.paused && !v.muted && v.currentTime > .2)).toBe(true);
-  // 미리보기는 5.0초에서 멈추지 않고 녹음도 하지 않는다(녹음은 «장면 시작»으로만) — 단추는 «미리보기 멈춤»이 된다.
+  // 미리보기는 5.0초에서 멈추지 않고 녹음도 하지 않는다(녹음은 «장면 시작»으로만) — 단추는 «미리보기 멈춤»이다.
   await expect(preview).toHaveText('미리보기 멈춤');
   await expect(page.locator('#studio')).toHaveAttribute('data-phase', 'previewing');
   await expect.poll(() => clip.evaluate(v => v.currentTime), { timeout: 8000 }).toBeGreaterThan(5.5);
   await expect(page.locator('#cue')).toHaveCount(0);
+  await preview.click();
+  await expect(page.locator('#studio')).toHaveAttribute('data-phase', 'idle');
+  await expect(clip).toHaveJSProperty('currentTime', 0);
+  await expect(page.locator('.clip-time')).toHaveText('10:00');
+  await expect(preview).toHaveText('녹음 없이 미리보기');
 });

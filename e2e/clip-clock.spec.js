@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { stopAutoPreview } from './stop-auto-preview.js';
 import { openScene } from './pause-scenes.js';
 import { installSyntheticMic } from './synthetic-mic.js';
 
@@ -9,6 +10,9 @@ test('대기는 전체 길이, 장면·이어 재생·미리보기는 영상 시
   await page.locator('#splash').waitFor({ state: 'detached' });
   await openScene(page, '판타지');
   const clock = page.locator('.clip-time');
+  // 들어가면 장면이 바로 흐르므로(11/7) 영상 시계부터 보이고, 멈추면 대기의 전체 길이로 돌아온다.
+  await expect(clock).toHaveText(/^\d{2}:\d{2} \/ 10:00$/);
+  await stopAutoPreview(page);
   await expect(clock).toHaveText('10:00');
   await page.locator('#recBtn').click();
   await expect.poll(() => page.locator('#clip').evaluate(v => v.currentTime)).toBeGreaterThan(0);

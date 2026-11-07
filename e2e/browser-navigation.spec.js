@@ -27,6 +27,8 @@ test('브라우저 뒤로가기는 재생을 멈추고 홈으로, 앞으로가�
   await expect(page).toHaveURL(/\/$/);
   await page.goForward();
   await expect(page.locator('#studio')).toHaveClass(/active/);
+  // 앞으로가기는 누름이 아니다 — 저절로 재생하지 않는다
+  await expect(page.locator('#studio')).toHaveAttribute('data-phase', 'idle');
   await expect(page.locator('#recBtn')).toBeVisible();
   await expect(page.locator('#afterRow')).toBeHidden();
   await expect(page.locator('#clip')).toHaveJSProperty('paused', true);

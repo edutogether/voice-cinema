@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { stopAutoPreview } from './stop-auto-preview.js';
 import { pauseScenes } from './pause-scenes.js';
 import { installSyntheticMic } from './synthetic-mic.js';
 
@@ -39,6 +40,7 @@ for (const [width, height] of [[360, 640], [390, 844], [430, 932]]) {
     await pauseScenes(page);
     await page.locator('.scene-choice[data-genre="musical"]').click();
     await expect(page.locator('.studio-video-frame')).not.toHaveClass(/is-entering/);
+    await stopAutoPreview(page);
 
     const idle = await measure(page);
     // 영상은 화면 폭에 맞춘 16:9 그대로 — 위아래 띠 · 자르기 없음, 머리줄 바로 아래(떠 있지 않다)

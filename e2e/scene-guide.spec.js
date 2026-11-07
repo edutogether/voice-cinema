@@ -7,6 +7,7 @@ import { openScene } from './pause-scenes.js';
 import { installSyntheticMic, recordOnce } from './synthetic-mic.js';
 import { routeSceneFixture } from './scene-fixture.js';
 import { countdownLog, watchCountdown } from './countdown-watch.js';
+import { stopAutoPreview } from './stop-auto-preview.js';
 
 const GUIDES = [
   ['SF', '첫인사를 건네 봐 !', '안녕 ! 우린 지구에서 왔어 !'],
@@ -53,6 +54,7 @@ for (const [label, viewport] of [['PC 1440×900', { width: 1440, height: 900 }],
     for (const [name, situation, example] of GUIDES) {
       await openScene(page, name);
       await expect(page.locator('#studio')).toHaveClass(/active/);
+      await stopAutoPreview(page);
       const guide = page.locator('.studio-guide-preview [data-testid="scene-guide"]');
       await expect(guide.getByTestId('scene-situation')).toHaveText(situation);
       await expect(guide.getByTestId('scene-example')).toHaveText(`예시${example}`);
@@ -73,6 +75,7 @@ test('지금 원판(기본 주소 — 라이브와 같은 5초 장면)은 8장�
   for (const [name] of GUIDES) {
     await openScene(page, name);
     await expect(page.locator('#studio')).toHaveClass(/active/);
+    await stopAutoPreview(page);
     await expect(page.locator('#hint')).toHaveText(IDLE_LIVE);
     await expect(page.getByTestId('scene-guide')).toHaveCount(0);
     await page.locator('#studioBackBtn').click();
@@ -104,6 +107,7 @@ test('옛 영상을 7초에 세운 ?scenes=next는 8장르 모두 새 안내가 
   for (const [name] of GUIDES) {
     await openScene(page, name);
     await expect(page.locator('#studio')).toHaveClass(/active/);
+    await stopAutoPreview(page);
     await expect(page.locator('#hint')).toHaveText(IDLE_NEXT);
     await expect(page.locator('.studio-steps')).toContainText('7초에 영화가 멈춰요');
     await expect(page.getByTestId('scene-guide')).toHaveCount(0);

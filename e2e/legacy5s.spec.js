@@ -6,6 +6,7 @@ import { Buffer } from 'node:buffer';
 import { URL } from 'node:url';
 import { test, expect } from '@playwright/test';
 import { installSyntheticMic, previews, rawTake, takes } from './synthetic-mic.js';
+import { stopAutoPreview } from './stop-auto-preview.js';
 
 const HOME = '/?videos=legacy5s';
 const UPLOAD_PATTERN = '**/voiceCinema/upload';
@@ -112,6 +113,8 @@ test.describe('임시 영상 — 녹음실: 3·2·1 → 멘트 → 영상 위에
       await installSyntheticMic(page, [{ delay: 0.6, dur: 3 }]);
       await watchVideoStart(page);
       await openStudio(page, scene);
+      await expect(page.locator('#studio')).toHaveAttribute('data-phase', 'previewing');
+      await stopAutoPreview(page);
       await expect(page.locator('.studio-scene-title h1')).toHaveText(scene.title);
       await expect(page.locator('#studio .temp-video-note')).toHaveText(NOTE);
       const clip = page.locator('#clip');

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { stopAutoPreview } from './stop-auto-preview.js';
 import { openScene } from './pause-scenes.js';
 
 // 녹음실 배치(10/25 대표님 녹음실 재구성 — «16:9 영상이 가장 크고 중요한 영역, PC는 극장처럼 넓고 몰입감 있게»):
@@ -13,6 +14,7 @@ for (const [width, height] of [[1440, 900], [1920, 1080], [1366, 768], [390, 844
     await openScene(page, '히어로');
     // 화면 진입 애니메이션의 소수점 이동이 끝난 최종 배치를 비교한다.
     await expect(page.locator('.studio-video-frame')).not.toHaveClass(/is-entering/);
+    await stopAutoPreview(page);
     await expect(page.locator('.controls h2')).toHaveText('준비됐나요 ?');
     await expect(page.locator('#hint')).toContainText("'장면 시작'을 누르면 장면이 흐르다 5초에 멈춰요");
     const layout = await page.evaluate(() => {
