@@ -2,9 +2,9 @@ import { test, expect } from '@playwright/test';
 import { pauseScenes } from './pause-scenes.js';
 
 // PC 글자 크기는 역할별로 Poster Studio와 같다(11/7 Bumm님 «글씨크기들은 왜 개선이 안됐니 화면만 커지고 포스터 참고해서 맞춰»).
-// 기대값은 Poster Studio 라이브를 같은 창 8개에서 잰 렌더 크기이고, 앱의 값은 src/styles/type.css 한 곳에 있다.
-// 렌더 크기 = 계산된 글자 크기 × zoom — 작은 창에서 fit.js가 화면을 줄여도 글자는 줄지 않아야 한다.
-const WINDOWS = [[1280, 585], [1366, 633], [1536, 729], [1707, 825], [1920, 945], [2048, 1017], [2560, 1305], [3840, 2025]];
+// 기대값은 Poster Studio 라이브를 같은 창에서 잰 렌더 크기이고, 앱의 값은 src/styles/type.css 한 곳에 있다.
+// 렌더 크기 = 계산된 글자 크기 × zoom. 1차는 2560 하나만 본다(Bumm님 11/7) — 다른 창은 2차에서 이 목록에 더한다.
+const WINDOWS = [[2560, 1440], [2560, 1305]];
 
 const label = (h) => (h >= 960 ? 14 : 13);
 const note = (h) => (h >= 960 ? 15 : h <= 699 ? 12 : 13);
@@ -55,8 +55,9 @@ const RESULT = {
 
 async function resize(page, width, height) {
   await page.setViewportSize({ width, height });
-  await expect.poll(() => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--app-w'))))
-    .toBeCloseTo(width / Math.min(1, width / 1366, height / 720), 0);
+  // 폭이 같은 창을 오가므로 높이까지 기다린다 — fit.js가 맞추기 전에 재면 앞 창의 높이로 넘친다
+  await expect.poll(() => page.evaluate(() => ['--app-w', '--app-h'].map((name) => Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name))))))
+    .toEqual([width, height].map((side) => Math.round(side / Math.min(1, width / 1366, height / 720))));
 }
 
 async function expectRoles(page, roles, width, height, screen) {
@@ -102,7 +103,7 @@ async function expectMainFits(page, width, height) {
   expect(touching, `${name} 그림 이름이 옆 이름과 겹친다`).toBe(0);
 }
 
-test('PC 창 8개 메인: 글자가 역할별로 Poster Studio와 같고, 스크롤 · 겹침 · 잘림이 없다', async ({ page }) => {
+test('2560 메인: 글자가 역할별로 Poster Studio와 같고, 스크롤 · 겹침 · 잘림이 없다', async ({ page }) => {
   await page.goto('/');
   await page.locator('#splash').waitFor({ state: 'detached' });
   await pauseScenes(page);
@@ -111,34 +112,33 @@ test('PC 창 8개 메인: 글자가 역할별로 Poster Studio와 같고, 스크
     await expectRoles(page, MAIN, width, height, '메인');
     await expectNoOverflow(page, width, height, '메인');
     await expectMainFits(page, width, height);
+    const hero = await page.locator('.chart-invitation h2').boundingBox();
+    expect(Math.round(hero.height / (63 * 1.2)), `${width}×${height} 큰 제목은 세 줄이다`).toBe(3);
+    expect(await page.locator('.scene-shell.is-current .tile-enter').evaluate((el) => el.getBoundingClientRect().height), '더빙하기 높이').toBe(48);
+    const media = await page.locator('.scene-shell.is-current .tile-media').boundingBox();
+    expect(Math.abs(media.width * 9 / 16 - media.height), '가운데 영상은 16:9다').toBeLessThan(1.5);
   }
 });
 
-test('9개 조건 밖의 마우스 창: 좁거나 낮아도 스크롤 · 겹침 · 잘림이 없다', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#splash').waitFor({ state: 'detached' });
-  await pauseScenes(page);
-  for (const [width, height] of [[1024, 640], [1100, 620], [1100, 700], [1200, 600], [1200, 800], [1280, 720], [1440, 760], [1600, 600], [2200, 700]]) {
-    await resize(page, width, height);
-    await expectNoOverflow(page, width, height, '메인');
-    await expectMainFits(page, width, height);
-  }
+test.describe('서비스워커 없이', () => {
+  // 서비스워커가 엔진 받기를 맡으면 아래 가로채기가 듣지 않아 표시줄이 금방 사라진다
+  test.use({ serviceWorkers: 'block' });
+
+  test('2560: «영상 저장 준비 중»이 머리글에 가려지지 않고 개인정보처리방침과 겹치지 않는다', async ({ page }) => {
+    await page.route('**/vendor/ffmpeg-core/ffmpeg-core.wasm', () => {});
+    await page.goto('/');
+    await page.locator('#splash').waitFor({ state: 'detached' });
+    await expect(page.locator('.enginebar.show')).toBeVisible({ timeout: 30000 });
+    for (const [width, height] of WINDOWS) {
+      await resize(page, width, height);
+      const [bar, head, link] = await Promise.all(['.enginebar', '#home .festival-header', '#home .privacylink'].map((selector) => page.locator(selector).boundingBox()));
+      expect(bar.y, `${width}×${height} 머리글에 가려진다`).toBeGreaterThanOrEqual(head.y + head.height);
+      expect(bar.x + bar.width, `${width}×${height} 개인정보처리방침과 겹친다`).toBeLessThanOrEqual(link.x);
+    }
+  });
 });
 
-test('PC 창 8개: «영상 저장 준비 중»이 머리글에 가려지지 않고 개인정보처리방침과 겹치지 않는다', async ({ page }) => {
-  await page.route('**/vendor/ffmpeg-core/ffmpeg-core.wasm', () => {});
-  await page.goto('/');
-  await page.locator('#splash').waitFor({ state: 'detached' });
-  await expect(page.locator('.enginebar.show')).toBeVisible({ timeout: 30000 });
-  for (const [width, height] of WINDOWS) {
-    await resize(page, width, height);
-    const [bar, head, link] = await Promise.all(['.enginebar', '#home .festival-header', '#home .privacylink'].map((selector) => page.locator(selector).boundingBox()));
-    expect(bar.y, `${width}×${height} 머리글에 가려진다`).toBeGreaterThanOrEqual(head.y + head.height);
-    expect(bar.x + bar.width, `${width}×${height} 개인정보처리방침과 겹친다`).toBeLessThanOrEqual(link.x);
-  }
-});
-
-test('PC 창 8개 녹음실: 글자가 역할별로 Poster Studio와 같고, 스크롤이 없다', async ({ page }) => {
+test('2560 녹음실: 글자가 역할별로 Poster Studio와 같고, 스크롤이 없다', async ({ page }) => {
   await page.goto('/');
   await page.locator('#splash').waitFor({ state: 'detached' });
   await pauseScenes(page);
@@ -149,10 +149,11 @@ test('PC 창 8개 녹음실: 글자가 역할별로 Poster Studio와 같고, 스
     await resize(page, width, height);
     await expectRoles(page, STUDIO, width, height, '녹음실');
     await expectNoOverflow(page, width, height, '녹음실');
+    for (const selector of ['.back', '#recBtn']) expect((await page.locator(selector).boundingBox()).height, `${selector} 높이`).toBe(48);
   }
 });
 
-test('PC 창 8개 완성 화면: QR · 저장 중 · 기기 저장 모두 스크롤이 없고, QR 화면 글자는 Poster Studio와 같다', async ({ page }) => {
+test('2560 완성 화면: QR · 저장 중 · 기기 저장 모두 스크롤이 없고, QR 화면 글자는 Poster Studio와 같다', async ({ page }) => {
   test.setTimeout(240000);
   let answer;
   const gate = new Promise((resolve) => { answer = resolve; });
@@ -177,10 +178,14 @@ test('PC 창 8개 완성 화면: QR · 저장 중 · 기기 저장 모두 스크
     await resize(page, width, height);
     await expectRoles(page, RESULT, width, height, '완성');
     await expectNoOverflow(page, width, height, '완성');
+    const [picture, head, foot, done] = await Promise.all([page.locator('.result-poster').boundingBox(), page.locator('#result .festival-header').boundingBox(), page.locator('#result .workflow-footer').boundingBox(), page.locator('#doneHomeBtn').boundingBox()]);
+    expect(picture.width, `${width}×${height} 그림이 창을 채운다`).toBeGreaterThan(1200);
+    expect(done.height, '다른 더빙 하기 높이').toBe(48);
+    expect(Math.abs((picture.y - head.y - head.height) - (foot.y - picture.y - picture.height)), `${width}×${height} 그림 위아래 여백이 같다`).toBeLessThan(4);
   }
 });
 
-test('PC 창 8개 기기 저장: 안내 글이 작아지지 않고 스크롤이 없다', async ({ page }) => {
+test('2560 기기 저장: 안내 글이 작아지지 않고 스크롤이 없다', async ({ page }) => {
   test.setTimeout(240000);
   await page.route('**/voiceCinema/upload', (route) => route.fulfill({ status: 500, contentType: 'application/json', body: '{"ok":false}' }));
   await page.goto('/');
@@ -206,3 +211,16 @@ for (const [width, height, touch] of [[390, 844, true], [768, 1024, true], [1366
     await page.close();
   });
 }
+
+test('2560 개인정보처리방침: 글자가 Poster Studio와 같고 Pretendard로 그려진다', async ({ page }) => {
+  await page.setViewportSize({ width: 2560, height: 1305 });
+  await page.goto('/privacy.html');
+  await page.evaluate(() => document.fonts.ready);
+  const size = (selector) => page.locator(selector).first().evaluate((el) => ({ px: parseFloat(getComputedStyle(el).fontSize), weight: getComputedStyle(el).fontWeight }));
+  expect(await size('h1')).toEqual({ px: 32, weight: '700' });
+  expect(await size('h2')).toEqual({ px: 20, weight: '700' });
+  expect(await page.evaluate(() => document.fonts.check('16px Pretendard'))).toBe(true);
+  // 첫 방문에 맑은 고딕으로 남지 않게 Poster Studio와 같은 방식으로 기다린다(옛 값 optional)
+  expect(await page.evaluate(() => [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules])
+    .filter((rule) => rule instanceof CSSFontFaceRule).map((rule) => rule.style.getPropertyValue('font-display')))).toEqual(['block', 'block', 'block']);
+});

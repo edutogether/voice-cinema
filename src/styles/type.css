@@ -1,15 +1,16 @@
-/* PC 글자 역할 — Poster Studio와 같은 크기다(11/7 Bumm님 «글씨크기들은 왜 개선이 안됐니 화면만 커지고 포스터 참고해서 맞춰»).
+/* PC 글자 · 배치 값 — 글자 크기는 Poster Studio와 역할별로 같다(11/7 Bumm님 «글씨크기들은 왜 개선이 안됐니 화면만 커지고 포스터 참고해서 맞춰»).
    값은 여기 한 곳에 역할별로 둔다. 화면별 · 해상도별 값을 따로 두지 않는다. PC(data-fit=1366)에만 걸린다 — 태블릿 · 휴대폰은 각 파일의 값 그대로다.
    --px는 «화면에 실제로 나가는 1px»이다. 작은 창에서 fit.js가 화면을 통째로 줄여도 글자와 단추는 줄지 않는다(Poster Studio는 PC에 배율이 없다).
-   창 높이 경계(700 · 820 · 960)는 Poster Studio와 같다. 렌더 크기를 정하는 값이라 기준 화면이 아니라 실제 창으로 판정한다(@media) — 배치 조건은 그대로 @container app이다. */
+   창 높이 경계(700 · 820 · 960)는 Poster Studio와 같다. 렌더 크기를 정하는 값이라 기준 화면이 아니라 실제 창으로 판정한다(@media) — 배치 조건은 그대로 @container app이다.
+   Bumm님이 보고 다듬기 쉽게 바꿀 값은 아래 블록에 모았다: 역할 글자(--type-*), 단추 높이(--btn-h), 왼쪽 칸(--pc-aside), 완성 화면 그림(--result-media-w · --result-u). */
 html[data-fit="1366"] {
   --px: calc(1px * var(--fit-undo, 1));
   --type-logo: calc(22 * var(--px));
   --type-step-number: calc(13 * var(--px));
   --type-step: calc(14 * var(--px));
-  --type-display: min(calc(63 * var(--px)), calc(4.22 * var(--vw)));     /* 큰 제목 — 9개 조건보다 좁은 창(1280 미만)에서만 창 폭을 따른다 */
+  --type-display: min(calc(63 * var(--px)), calc(4.22 * var(--vw)));     /* 큰 제목 — 1280보다 좁은 창에서만 창 폭을 따른다 */
   --type-title: calc(23 * var(--px));       /* 화면 제목(메인) */
-  --type-screen: calc(26 * var(--px));      /* 화면 제목(녹음실) */
+  --type-screen: calc(26 * var(--px));      /* 화면 제목(녹음실 · 저장 중) */
   --type-ticket: calc(28 * var(--px));      /* 고른 영화 이름 */
   --type-app: calc(19 * var(--px));         /* 앱 이름 */
   --type-lead: calc(19 * var(--px));        /* 큰 제목 아래 설명 */
@@ -23,8 +24,14 @@ html[data-fit="1366"] {
   --type-note: calc(13 * var(--px));        /* 보조 설명 */
   --type-label: calc(13 * var(--px));       /* 작은 라벨 */
   --type-badge: calc(12 * var(--px));       /* 그림 위 표 · 링크 */
-  --pc-aside: calc(var(--type-display) * 8.9 + 24px);
-  --pc-guide-min: calc(22px + var(--type-subhead) * 1.25 + 6px + var(--type-note) * 2.8 + 10px + var(--type-tag) * 1.4 + 26px);
+  --btn-h: calc(48 * var(--px));            /* 단추 높이 — Poster Studio와 같다 */
+  --pc-aside: calc(var(--type-display) * 5.6 + 24px);   /* 메인 왼쪽 칸 — 큰 제목 세 줄 중 가장 긴 줄에서 계산한다 */
+  --pc-guide-min: calc(22px + var(--type-subhead) * 1.25 + 6px + var(--type-note) * 2.8 + 10px + var(--type-tag) * 2.8 + 26px);
+  /* 완성 화면 그림 폭: 창 높이와 창 폭 중 먼저 닿는 쪽을 따른다(5:4라 높이는 폭의 0.8배) */
+  --result-gap: clamp(32px, calc(4 * var(--vw)), 96px);
+  --result-media-w: min(calc(var(--app-h) * .95), calc((var(--app-w) - 80px - var(--result-gap)) * .56));
+  /* 그림 위 글자 · 로고의 «1칸» — 폭 823까지는 1px이고 그 위로 그림과 함께 커진다. 이 숫자 하나로 그림 위 글자 전체가 커지고 작아진다 */
+  --result-u: max(1px, calc(var(--result-media-w) / 823));
 }
 @media (max-height: 820px) {
   html[data-fit="1366"] { --type-display: min(calc(54 * var(--px)), calc(4.22 * var(--vw))); }
@@ -63,14 +70,11 @@ html[data-fit="1366"] .chart-layout { --chart-aside-width: var(--pc-aside); --sc
 html[data-fit="1366"] .chart-app { font-size: var(--type-app); }
 html[data-fit="1366"] .chart-app > span { font-size: var(--type-label); }
 html[data-fit="1366"] .chart-label { font-size: var(--type-tag); }
-html[data-fit="1366"] .chart-invitation br.not-pc { display: none; }
 html[data-fit="1366"] .chart-invitation h2 { font-size: var(--type-display); line-height: 1.2; font-weight: 800; white-space: nowrap; }
 html[data-fit="1366"] .chart-invitation > p:last-of-type { font-size: var(--type-lead); font-weight: 500; line-height: 1.5; white-space: nowrap; }
 html[data-fit="1366"] .chart-guide strong { font-size: var(--type-subhead); line-height: 1.25; }
 html[data-fit="1366"] .chart-guide p { font-size: var(--type-note); line-height: 1.4; }
-html[data-fit="1366"] #home .cinema-footer { bottom: 26px; width: calc(var(--pc-aside) - 24px); font-size: var(--type-tag); line-height: 1.4; }
-html[data-fit="1366"] #home .cinema-footer p { flex: 1; display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 8px; white-space: nowrap; }
-html[data-fit="1366"] #home .cinema-footer br { display: none; }
+html[data-fit="1366"] #home .cinema-footer { bottom: 26px; font-size: var(--type-tag); line-height: 1.4; }
 
 /* 메인 오른쪽: 제목 · 고른 장면 · 그림 띠 */
 html[data-fit="1366"] .chart-eyebrow { font-size: var(--type-label); }
@@ -81,7 +85,7 @@ html[data-fit="1366"] .scene-stage { --scene-share: 71%; --scene-caption-height:
 html[data-fit="1366"] .scene-shell .gname { font-size: var(--type-ticket); font-weight: 800; }
 html[data-fit="1366"] .scene-shell .gsub { font-size: var(--type-tag); }
 html[data-fit="1366"] .scene-shell .tile-length { font-size: var(--type-label); }
-html[data-fit="1366"] .scene-shell .tile-enter { min-height: calc(48 * var(--px)); padding-block: 0; padding-inline: calc(22 * var(--px)); font-size: var(--type-button); font-weight: 700; }
+html[data-fit="1366"] .scene-shell .tile-enter { min-height: var(--btn-h); padding-block: 0; padding-inline: calc(22 * var(--px)); font-size: var(--type-button); font-weight: 700; }
 html[data-fit="1366"] .scene-shell .tile-enter svg { width: calc(16 * var(--px)); height: calc(16 * var(--px)); }
 html[data-fit="1366"] .tile-preview-label { font-size: var(--type-badge); }
 html[data-fit="1366"] .scene-position { font-size: var(--type-caption); }
@@ -89,11 +93,11 @@ html[data-fit="1366"] .scene-choice-card > span { font-size: min(var(--type-capt
 html[data-fit="1366"] .scene-choice-card small { font-size: min(var(--type-badge), calc(.94 * var(--vw))); }
 html[data-fit="1366"] .enginebar { top: calc(76 * var(--px) + 6px); font-size: var(--type-badge); }
 @container app (max-height: 820px) {
-  html[data-fit="1366"] .scene-stage { --scene-caption-height: calc(48 * var(--px) + 14px); }
+  html[data-fit="1366"] .scene-stage { --scene-caption-height: calc(var(--btn-h) + 14px); }
 }
 
 /* 녹음실 */
-html[data-fit="1366"] .back { min-height: calc(48 * var(--px)); font-size: var(--type-back); font-weight: 700; }
+html[data-fit="1366"] .back { min-height: var(--btn-h); font-size: var(--type-back); font-weight: 700; }
 html[data-fit="1366"] .studio-scene-label { font-size: var(--type-label); }
 html[data-fit="1366"] .studio-heading h1 { font-size: var(--type-heading); }
 html[data-fit="1366"] .studio-brand { font-size: var(--type-app); }
@@ -101,15 +105,41 @@ html[data-fit="1366"] .studio-pause-title small { font-size: var(--type-label); 
 html[data-fit="1366"] .studio-pause-title p { font-size: var(--type-tag); }
 html[data-fit="1366"] :is(.timeline-state, .clip-time) { font-size: var(--type-tag); }
 html[data-fit="1366"] .controls h2 { font-size: var(--type-screen); font-weight: 800; }
-html[data-fit="1366"] .hint { font-size: var(--type-body); }
+html[data-fit="1366"] .hint { font-size: var(--type-body); font-weight: 500; }
 html[data-fit="1366"] .recpill { font-size: var(--type-caption); }
 html[data-fit="1366"] .studio-buffering { font-size: var(--type-caption); }
-html[data-fit="1366"] :is(#studio, #result) .btn { min-height: calc(52 * var(--px)); font-size: var(--type-button); font-weight: 700; }
+html[data-fit="1366"] :is(#studio, #result) .btn { min-height: var(--btn-h); padding-block: 0; font-size: var(--type-button); font-weight: 700; }
 html[data-fit="1366"] :is(#studio, #result) .btn .action-icon { width: calc(20 * var(--px)); height: calc(20 * var(--px)); }
 
-/* 완성 화면: 그림 위 글자는 그림 크기를 따른다 */
+/* 완성 화면 배치: 그림이 창을 채우고, 오른쪽 칸은 남는 폭을 쓴다 */
+html[data-fit="1366"] .result-card {
+  grid-template-columns: var(--result-media-w) minmax(0, 1fr);
+  width: min(calc(100% - 80px), calc(var(--result-media-w) + var(--result-gap) + max(560px, calc(var(--result-media-w) * .45))));
+  gap: var(--result-gap);
+}
+@container app (min-width: 901px) and (min-height: 801px) {
+  html[data-fit="1366"] #result .workflow-footer { margin-top: 0; }   /* 남는 높이를 그림 위아래에 똑같이 나눈다 */
+}
+html[data-fit="1366"] .qrbox { padding: calc(14 * var(--result-u)) calc(18 * var(--result-u)); }
+html[data-fit="1366"] .qrbox img { width: max(180px, calc(var(--result-media-w) * .28)); height: max(180px, calc(var(--result-media-w) * .28)); }
+
+/* 완성 화면 그림 위: --result-u 하나를 따른다(앞의 숫자는 1칸일 때의 크기) */
+html[data-fit="1366"] .result-poster { border-radius: calc(16 * var(--result-u)); }
+html[data-fit="1366"] .poster-logo { top: calc(18 * var(--result-u)); height: calc(36 * var(--result-u)); padding: 0 calc(14 * var(--result-u)); gap: calc(7 * var(--result-u)); font-size: calc(15 * var(--result-u)); }
+html[data-fit="1366"] .poster-logo-inky { left: calc(18 * var(--result-u)); }
+html[data-fit="1366"] .poster-logo-education { right: calc(18 * var(--result-u)); }
+html[data-fit="1366"] .poster-logo .festival-symbol { width: calc(33 * var(--result-u)); height: calc(24 * var(--result-u)); }
+html[data-fit="1366"] .poster-logo .festival-symbol img { left: calc(-28.5 * var(--result-u)); width: calc(190.5 * var(--result-u)); }
+html[data-fit="1366"] .poster-logo-education img { height: calc(25 * var(--result-u)); }
+html[data-fit="1366"] .poster-credit { bottom: calc(36 * var(--result-u)); left: calc(32 * var(--result-u)); right: calc(32 * var(--result-u)); }
+html[data-fit="1366"] .poster-credit p { margin-bottom: calc(12 * var(--result-u)); font-size: calc(15 * var(--result-u)); }
+html[data-fit="1366"] .poster-credit strong { font-size: calc(56 * var(--result-u)); }
+html[data-fit="1366"] .poster-credit > span { margin-top: calc(20 * var(--result-u)); font-size: calc(14 * var(--result-u)); }
+
+/* 완성 화면 오른쪽 글자 */
 html[data-fit="1366"] .result-details .result-eyebrow { font-size: var(--type-tag); }
 html[data-fit="1366"] .result-details h2 { font-size: clamp(calc(23 * var(--px)), calc(1.6 * var(--vw)), calc(31 * var(--px))); font-weight: 800; }
+html[data-fit="1366"] .result-details #loading h2 { font-size: var(--type-screen); }
 html[data-fit="1366"] .result-details p { font-size: var(--type-body); }
 html[data-fit="1366"] .result-details .savemode { font-size: var(--type-caption); }
 html[data-fit="1366"] .result-details p.retention-note { font-size: var(--type-label); }

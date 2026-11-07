@@ -25,8 +25,8 @@ export function Home({ active, enginePercent, engineLoading, engineFailed, onSel
           <div className="chart-invitation">
             <img src="/icons/studio-microphone.png" alt="" width="160" height="160" />
             <p className="chart-label">나만의 더빙 극장</p>
-            <h2>내 목소리로 <br className="not-pc" />완성하는 <br /><em>10초의 영화.</em></h2>
-            <p>마법사도, 히어로도. <br className="not-pc" />오늘은 내가 주인공이에요.</p>
+            <h2>내 목소리로 <br />완성하는 <br /><em>10초의 영화.</em></h2>
+            <p>마법사도, 히어로도. <br />오늘은 내가 주인공이에요.</p>
           </div>
           <div className="chart-guide">
             <strong>목소리만 준비하세요.</strong>
