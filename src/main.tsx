@@ -9,6 +9,7 @@ import './styles/home.css';
 import './styles/studio.css';
 import './styles/result.css';
 import './styles/kakao.css';
+import './styles/type.css';
 
 function startApp() {
   installSplash();
