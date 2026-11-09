@@ -204,7 +204,8 @@ test('움직임 줄이기: 영상 없이 정지 그림만, 결과는 준비되�
   await expect(wait.locator('video')).toHaveCount(0);
   await page.evaluate(() => { window.__releaseAt = performance.now(); });
   release();
-  await expect(page.locator('#qrbox')).toBeVisible({ timeout: 30000 });
+  // 390 폭은 휴대폰이라 QR 대신 «내 폰에 저장하기»가 나온다(11/9 시안)
+  await expect(page.locator('#phoneSaveBtn')).toBeVisible({ timeout: 30000 });
   const gap = await page.evaluate(() => (window.__wait.qrAt ?? performance.now()) - window.__releaseAt);
   expect(gap, '기다릴 영상이 없으면 곧바로').toBeLessThan(3000);
 });
