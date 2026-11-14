@@ -18,6 +18,13 @@ export const clipLength = (id) => seconds(`${id}.mp4`);
 /** 녹음실이 멈추는 시각(초, 0.1초 단위) — 목소리 칸은 여기서부터 3.5초다. */
 export const scenePause = (id) => Math.round(seconds(`previews/${id}.mp4`) * 10) / 10;
 
+/** 장면의 상대 대사 자막 [{ text, start, end }] — src/genres.ts의 say('글', 시작, 끝)을 그대로 읽는다(시각을 시험에 박지 않는다 — 11/14 SF 4.5~7.5 → 7.6~8.8로 옮겼을 때 박아 둔 값이 CI에서 떨어졌다). */
+export function sceneLines(id) {
+  const line = readFileSync('src/genres.ts', 'utf8').split('\n').find(l => l.includes(`id: '${id}'`));
+  if (!line) throw new Error(`genres.ts에 ${id} 없음`);
+  return [...line.matchAll(/say\('([^']*)',\s*([\d.]+),\s*([\d.]+)\)/g)].map(m => ({ text: m[1], start: Number(m[2]), end: Number(m[3]) }));
+}
+
 /** 녹음실 시간 글 — 앱(ClipTimeline의 formatTime)과 같은 «초:100분의 1초» 모양. */
 export function clockText(time, length = time) {
   const hundredths = Math.floor(Math.max(0, Math.min(length, time)) * 100);

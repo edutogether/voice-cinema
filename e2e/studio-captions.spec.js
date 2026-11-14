@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { openScene } from './pause-scenes.js';
-import { clipLength, scenePause, TEST_SCENE } from './scene-data.js';
+import { clipLength, sceneLines, scenePause, TEST_SCENE } from './scene-data.js';
 
 // 장면 더빙 2.0 상대 대사 자막(app-plan §2-3): 넷플릭스식 — 영상 안 아래 가운데, 영상 폭 80% 안, 두 줄 이내,
 // 영상 높이의 약 5%(최소 14px). 멈춤 뒤 문구·카운트다운·녹음 중에는 없고, 미리보기 · 장면 · 다시 녹음의 대사 시각에 나온다(10/20 «다시 듣기» 없앰).
@@ -44,8 +44,8 @@ for (const [width, height] of [[1440, 900], [390, 844], [360, 640], [844, 390]])
 
 test('자막은 미리보기 · 장면 · 다시 녹음의 대사 시각에 나오고, 멈춘 뒤 문구·카운트다운·녹음 중에는 없다', async ({ page }) => {
   test.setTimeout(150000); // 한 번 녹음하고(약 31초) 다시 녹음을 시작한다
-  // 시험 장면(SF, 통과본)의 대사 «인사해 봐… 크게 !» 4.5~7.5초 · 멈춤 · 길이는 src/genres.ts · 파일에서 온다
-  const LINE = { text: '인사해 봐… 크게 !', start: 4.5 };
+  // 시험 장면(SF, 통과본)의 대사 · 멈춤 · 길이는 src/genres.ts · 파일에서 온다(sceneLines · scenePause · clipLength)
+  const [LINE] = sceneLines(TEST_SCENE.id);
   const PAUSE = scenePause(TEST_SCENE.id);
   await page.goto('/');
   await page.locator('#splash').waitFor({ state: 'detached' });
