@@ -21,7 +21,7 @@ InKY Festival(제4회 인천어린이청소년영화제, **2026-11-14**, 인천 
 > 🔴 **작업을 시작하기 전에 공식 인계 문서 [`_docs/ops/HANDOFF_CURRENT.md`](_docs/ops/HANDOFF_CURRENT.md)부터 확인한다** — Claude와 Codex가 이 앱을 오가며 작업한다. 지금 담당이 누구인지, 어디까지 했는지가 거기 있다.
 
 ## 이 앱이 무엇인가
-- **위치**: `D:\Projects\inky-festival\voice-cinema`
+- **위치**: `D:\Projects\edutogether\inky-festival\voice-cinema`
 - **기능**: 장르별 장면 8종(11/14부터 여덟 편 모두 완성본 — 편마다 21~30초, 멈춤 12.0 · 13.9 · 15.0초, `src/genres.ts`) — 장면이 멈추면 학생이 외치고(녹음 3초, 말이 이어지면 3.5초까지) 장면이 이어진다
   → **브라우저 안 ffmpeg.wasm으로 원판 소리와 목소리를 섞어 합성** → Firebase Storage 저장 → QR 전달. 합성이 서버가 아니라 학생 기기에서 돈다는 것이
   이 앱의 성격을 거의 다 정한다(엔진 31MB · 부스 와이파이 부담 · 캐시 예열). 장면 길이 · 멈춤 시각은 숫자로 박지 않는다(app.md «완성본»).

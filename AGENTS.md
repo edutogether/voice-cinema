@@ -17,7 +17,7 @@
 
 ## WRITE SCOPE — LOCKED
 
-- 담당은 Voice Cinema 앱 worker이며 기본 write scope와 명령 cwd는 `D:\Projects\inky-festival\voice-cinema`
+- 담당은 Voice Cinema 앱 worker이며 기본 write scope와 명령 cwd는 `D:\Projects\edutogether\inky-festival\voice-cinema`
   repository 내부다. 쓰기·Git 작업 전에 `Get-Location`과 `git rev-parse --show-toplevel`로 저장소를 확인한다. 경로가
   다르면 작업을 멈추고 팀장에게 보고한다.
 - 작업은 이 저장소와 명시적으로 할당된 worktree 안에서만 수행한다. 자동 로드에 의존하지 않고 이 `AGENTS.md`와 `.claude/rules/app.md`를

@@ -6,7 +6,7 @@
 > 일을 시작할 때 그 일의 절을 열고, 첫 진행 설명과 완료 보고에 «읽은 것: RUNBOOK §1»을 적는다.
 > 검사기는 자잘하게 고치는 동안 돌리지 않는다 — 한 덩어리가 끝나면 «이제 검사기를 한 번에 돌리겠습니다»라고 알리고 한 번 돌린다.
 >
-> 2026-11-22 처음 모았다 — `AGENTS.md` · `.claude/rules/app.md` · `_docs/CHANGELOG.md`에 이미 있는 명령을 절로 옮겼다. 저장소 폴더는 `D:\Projects\inky-festival\voice-cinema`.
+> 2026-11-22 처음 모았다 — `AGENTS.md` · `.claude/rules/app.md` · `_docs/CHANGELOG.md`에 이미 있는 명령을 절로 옮겼다. 저장소 폴더는 `D:\Projects\edutogether\inky-festival\voice-cinema`.
 
 ## 목차
 

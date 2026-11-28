@@ -221,7 +221,7 @@
   기기가 다시 받지 않는다. 11/13 다시 만든 8편: 원판과 SSIM 0.996~0.997(로고 칸 밖), 소리 원판과 바이트 같음, 키프레임 0~9초 매 1초. `e2e/dubbing-flow.spec.js`가 합성이 `final/`을 받는지 본다
 - 🟠 **Voice Cinema 새 영상 8편에는 Poster Studio와 같은 자리 · 같은 크기(영상 기준 비율)로 Higgsfield 공식 로고를 넣는다 — Bumm 11/13**.
   1920×1080 기준 오른쪽 위, 폭 7.292%(140px) · 높이 2.562%(840:166) · 위 여백 1.787%(19.3px) · 오른쪽 여백 1.281%(24.6px). 로고 파일은
-  `D:\Projects\inky-festival\poster-studio\src\studio\camera-logo.png`(840×166 흰색, 6배로 그린 것이라 폭 ÷ 6), 규칙 원문은 `_shared/video-playbook/04-edit-and-app.md` 끝 «Higgsfield 로고 표준».
+  `D:\Projects\edutogether\inky-festival\poster-studio\src\studio\camera-logo.png`(840×166 흰색, 6배로 그린 것이라 폭 ÷ 6), 규칙 원문은 `_shared/video-playbook/04-edit-and-app.md` 끝 «Higgsfield 로고 표준».
   그 자리(x 1755~1895 · y 19~47)는 합성용 원판에 구운 교육청 로고(y 72부터)와 세로 25px 떨어져 겹치지 않는다(11/13 «영상에 굽는다»로 잰 값 — 바로 아래 줄대로 화면에만 얹게 됐다).
   🟠 **11/14 3차: 1.5배로 키우고 모서리에서 안으로 — 폭 210 · 위 40 · 오른쪽 48(1920 기준, 자리 x 1662~1872 · y 40~81.5)**(Bumm님 «힉스필드 로고도 너무 작고 끝에 붙어있어», 팀장 `337ea80`).
   이제 Poster Studio와 크기 · 여백이 다르다(그림 · «보이는 오른쪽 위» 규칙은 같음). 합성용 원판의 교육청 로고 자리(1452~1840 × 72~173)와 겹치지만 한 화면에 함께 나오지 않는다 —
