@@ -6,6 +6,65 @@
 
 ## 0. 지금 담당
 
+### 2026-11-27 담당 변경 (보낸 세션: Voice Cinema)
+- Bumm님 원문: «그냥 니가 일요일에 하자». 버저비터 컷 그림은 **11/29(일) Claude Code의 Voice Cinema 세션이 그린다. Codex는 이 일을 하지 않는다**(위 «다음 일»의 Codex 인계를 대신함).
+- 결정은 «통과 31~40 / 탈락 없음»(39 = #7이 외침). 할 일은 위 «결정 도착» 절과 같다.
+
+
+### 2026-11-27 결정 도착 (보낸 세션: Voice Cinema)
+- Bumm님 원문: «Voice Cinema 버저비터 에셋 — 통과 31~40 / 탈락 없음». 39 통과 = (가) #7이 나를 보며 «얼마 안 남았어 !»라고 외치는 자리가 목소리 자리.
+- 위 «11/27 인계 추가»의 «막힌 것 하나»(결정을 못 받음)는 **풀렸다**. `00-메모.md` 78절에 적었다.
+- 다음 일: 회색 v3 구도 + 통과한 에셋(34~38 포함)으로 컷 그림을 Gemini(0원)에서 다시 그려 결정판 41번부터. 올릴 때 31~40번 카드는 접어 «답하신 것»으로 내리고, 정할 카드를 새 번호로 두어 Voice Cinema 탭이 숨지 않게 한다. 컷 통과 전 크레딧 0.
+
+
+### 2026-11-27 Codex 인계 추가 (보낸 세션: Voice Cinema — Bumm님 «Codex에서 이어서 그리기»)
+- **다음 일**: 버저비터 컷 그림을 Gemini(0원)로 다시 그려 결정판 41번부터 올린다. Claude Code는 여기서 멈췄고 컷 그림은 **아직 한 장도 새로 그리지 않았다**. 힉스필드 크레딧 사용 0.
+- **막힌 것 하나**: Bumm님은 결정판 31~40번을 **고르셨다고 하셨으나 결과를 아직 받지 못했다**. 고른 값은 Bumm님 브라우저(localStorage `pick:vc-pick-assets`)에만 있다. 시작 전에 «고른 것 복사» 글(특히 39번 목소리 자리)을 받아 `spo-remake-1117/00-메모.md`에 적는다. 추측해서 그리지 않는다.
+- **결정판(11/27에 손봄, 커밋 안 함)**: `_shared/ops/decisions-20261102/index.html` — Voice Cinema 탭이 «정할 카드» 0개라 숨겨져 있던 것을 카드 `vc-buzzer-pick31`을 넣어 다시 보이게 했고, 1~30번은 접은 기록(`#vc-pick-old`, 통과 19 · 탈락 11)으로 내렸다. 고르기 칸에는 31~40번 10장만 남았다. 메뉴는 «InKY Festival» → «Voice Cinema». 결정판에는 다른 세션의 미커밋 변경도 있으니 Voice Cinema 칸만 고친다. 고치기 전 사본은 Claude 세션 작업 폴더(`scratchpad/spo/index_before_fix_tab.html` · `index_before_fold.html`)라 재부팅이면 사라질 수 있다.
+- **그리기 전 필수**: `_shared/video-playbook/README.md` · `01-workflow.md`. 지금 컷 A · B · P · D · F는 회색 v2(탈락) 구도라 쓰지 않고, 회색 v3(`spo-remake-1117/graybox/buzzer_gray_v3.mp4`)와 통과 에셋으로 새로 그린다. 컷 통과 뒤에만 480p(편수 · 크레딧 · 잔액을 먼저 보고하고 «뽑아»를 받는다).
+- Gemini에서 Google 확인 화면(google.com/sorry)이 뜨면 풀지 말고 멈춘다.
+
+
+### 2026-11-26 13:55 Codex 인계 (보낸 세션: Voice Cinema)
+#### 저장소
+- 폴더 `D:\Projects\inky-festival\voice-cinema` · 가지 `master` · HEAD `ce8035605db618aabf396c48f38d6cb191753eaf` = `origin/master`(원격보다 앞선 커밋 없음)
+- 미커밋 변경(내 것, 보존): `_docs/ops/HANDOFF_CURRENT.md`(이 인계 절과 같은 내용을 «0. 지금 담당» 맨 위에 추가 — 커밋 · push 안 함)
+- 라이브 = `2a50e7c`(Functions nodejs26, 11/24). `ce80356`은 CHANGELOG 문서만이라 배포 없음. master push = 운영 배포
+- 다른 작업 폴더(worktree)의 미커밋(남의 것 · 보존, 손대지 않음): `C:\Users\817be\work\voice-cinema\wt-base`(`7aa346c` 분리 HEAD, 7개 수정: app.md · CHANGELOG · intent · e2e/studio-autoplay.spec.js · src/copy.ts · genres.ts · useDubbing.ts), `wt-mail`(`d8b54c9`, 추적하지 않는 `desktop/release-1108c/` · `release-2.0.1/` · `release-2.0.3/` — 지우지 않는 보관본)
+- 원격에 아직 없는 로컬 가지 커밋(push 안 함 · 보존): `feat/vc-desktop` `417e932`(원격보다 80 앞섬) · `feat/vc2-ux` `5b15599`(2 앞섬) · `fix/vc-print-1102` `a377605`(2 앞섬) · `fix/vc-pc-text` `c7ca683`(origin/master보다 2 앞섬) · `fix/vc-privacy-date-fit` `5963ade`(1 앞섬). 원격 추적이 없는 로컬 가지가 여럿 더 있다(`git branch -vv`) — 지우지 않는다
+- stash 3개 보존: `stash@{0}` 팀장 시험 수정(tl/thriller-whisper) · `{1}` q1-1109 · `{2}` feedback 작업. 작업 폴더 14개(`git worktree list`) 그대로
+
+#### 지금 상태
+- 앱: 마지막 일은 의존성 최신화(PR #23 `ac0be15`) → 규칙 장부 · 순서 문서(`_docs/RULES.md` R-1~R-71 · `_docs/RUNBOOK.md` §1~§11) → Functions 런타임 nodejs26(PR #24 `2a50e7c`, CI · 배포 · 라이브 확인 완료). 진행 중인 앱 작업 없음, 지금 멈춘 지점은 안전하다
+- 영상 새로 만들기(버저비터 · 스포츠 «마지막 슛»): 결정판 `_shared/ops/decisions-20261102/index.html`의 vc 고르기 칸(`pick:vc-pick-assets`)에 31~40번 카드를 올려 둔 상태(11/17). 31~33 회색 v3 · 34~38 실제 학교 전광판 기준 배경 · 전광판 · 39 목소리 자리 결정 · 40 참고 실사 사진. 답을 받은 기록이 없다(이 세션 기준). 지금 컷 A v3 · B v2 · P v2 · D v5 · F v2는 회색 v2 구도라 v3 통과 뒤에 다시 그려야 한다. 자료는 `_shared/ops/voice-cinema-20261017/spo-remake-1117/`(`00-메모.md` 77절까지: 프롬프트 전문 · 출처, `graybox/buzzer_gray_v3.mp4`)
+- 유료 영상 생성 상태: 이 세션은 영상을 생성하지 않았고 크레딧을 쓰지 않았다(Bumm님 통과 전에는 쓰지 않는다). 11/17 앞서 팀장 세션이 480p 초안에 90크레딧 사용(`draft480/00-확인.md`, 승인 570 길은 계획만). **Higgsfield 잔액 2026-11-26 13:55 확인: 1,691.5 크레딧(ultra)**
+- Gemini: 11/18에 이 세션이 만든 대화 31개를 삭제, 남긴 것 1개(무대 배경 v7 · 전광판 v4를 만든 대화, `00-메모.md` 75 · 76절). 새 컷을 그리고 나면 그것도 지운다. Bumm님 본인 대화는 건드리지 않는다
+- 설치판: 공개 파일 2.0.4(`4062966e…c881`, 가지 `feat/vc-desktop-mail` `d8b54c9`). 녹음실 미리보기는 11/14 판이다(11/16 웹 «미리보기 끝» 정정 없음) — 다시 만들지는 정해지지 않음
+- 바로 다음 한 단계: Bumm님의 결정판 31~40번 답(특히 39)을 받으면 `00-메모.md`에 적고, 통과면 회색 v3 구도로 컷 그림을 다시 그린다(유료 영상은 그 뒤에도 별도 승인)
+- 끝났지만 아직 확인 못 한 것: ① Functions 512MiB · nodejs26에서 실사용 큰 업로드(본문 15MB 이상) 200 · «Memory limit» 0번(R-57, app.md 대기 줄) ② firebase-tools 15.37.0이 nodejs26에 내는 «Preview» 경고가 다음 판에서 사라지는지 ③ 설치판의 정정판 반영 여부 ④ 카카오톡 → 사파리 실기기
+
+#### Bumm님 결정을 기다리는 것
+1. 버저비터 결정판 31~38 · 40 통과 / 탈락
+2. 39번 목소리 자리 — (가) ⭐ #7이 뺏고 시계를 본 뒤 나를 보며 «얼마 안 남았어 !» / (나) «나»가 외침. 근거: 외치는 입이 화면에 보여야 목소리와 맞음
+
+#### 절대 하면 안 되는 것 · 최근 잘못된 대처
+- master에 push하면 라이브가 바뀐다(배포 대조가 매시 되돌리기까지 함). 배포가 따라붙는 변경은 가지 → PR → CI → 팀장 승인 → 병합(R-5). 11/19에 승인 전 master push로 자동 배포가 나간 일이 있었다. 로컬 `firebase deploy` 금지(R-6)
+- `dubs/`는 학생 완성본 운영 경로다 — 안을 보기 전에 삭제를 제안하지 않는다(R-60). 12/1 00:00부터 예약 함수가 `dubs/`를 전부 삭제한다(R-56, 고지문 시각과 같아야 함 — 바꾸지 않는다)
+- 파일 삭제는 휴지통만, 보관본 `desktop/release-*` · `_backups/`는 지우지 않는다
+- 요청받지 않은 화면 요소를 만들지 않는다(R-2). 유료 영상 생성 · 크레딧 사용은 Bumm님 명시 승인 후에만
+- Google이 자동화 확인 화면(google.com/sorry)을 띄우면 풀지 말고 멈춘다(11/17 겪음 — Gemini 대화를 연달아 열었을 때)
+
+#### 승인 범위
+- 지금 남은 승인 없음. push · 병합 · 배포 · 데이터 쓰기 · 삭제 · 태그 이동은 Bumm님 승인 후에만. 이번 인계에서는 커밋도 하지 않았다
+
+#### 먼저 읽을 원문
+- `AGENTS.md` · `.claude/rules/app.md` · `_docs/RULES.md`(R-1~R-71) · `_docs/RUNBOOK.md`(§1~§11) · `_docs/ops/HANDOFF_CURRENT.md` §0 · `_docs/CHANGELOG.md` 맨 위
+- 영상 · 그림 일을 하면 `_shared/video-playbook/README.md` · `01-workflow.md` 먼저(R-11)
+
+#### 비밀값
+- 이름 · 위치만: `RESEND_API_KEY` · `KAKAO_REST_API_KEY` · `KAKAO_CLIENT_SECRET`(GCP Secret Manager, 프로젝트 `inky-voice-cinema`) · `BOOTH_TOKEN`(소스 `src/config.ts` · `functions/index.js`, 진짜 비밀 아님) · GitHub Actions 배포 계정 시크릿(저장소 설정) · gcloud는 `--account=edutogether2015@gmail.com`
+
+
 ### 2026-11-16 — 웹 미리보기 끝 정정판 · 설치판 2.0.4 공개 · 짧은 재감사 (지시 Bumm님 · 팀장 전달)
 
 - 🟢 **설치판 2.0.4 공개함 — 2026-11-16 00:47:22(KST)**. 353,928,923바이트 · SHA-256 `4062966e48b69f347c8e12979fb73d53605bfa43b3fcd163419b48df1807c881`(가지 `feat/vc-desktop-mail` `d8b54c9`).
