@@ -133,7 +133,7 @@ jobs:
           CHANGED=""
           if [ -n "$NOW" ] && [ -n "$LIVE_HOSTING" ] && [ "$LIVE_HOSTING" = "$LIVE_FUNCTIONS" ] \
             && git cat-file -e "$NOW^{commit}" 2>/dev/null && git cat-file -e "$LIVE_HOSTING^{commit}" 2>/dev/null; then
-            CHANGED=$(git diff --name-only "$LIVE_HOSTING" "$NOW")
+            CHANGED=$(git -c core.quotepath=false diff --name-only "$LIVE_HOSTING" "$NOW")
           fi
           NOW="$NOW" TIP="$TIP" CI="$CI" LIVE_HOSTING="$LIVE_HOSTING" LIVE_FUNCTIONS="$LIVE_FUNCTIONS" CHANGED="$CHANGED" node tools/deploy-gate.js
 

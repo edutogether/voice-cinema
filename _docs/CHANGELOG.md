@@ -5,6 +5,10 @@
   🟡 firebase-tools 15.37.0은 nodejs26을 아직 «beta»로 표시해 배포 때 «Preview» 경고를 낸다(실제 GA는 Google 노트) — 경고만 나고 배포는 진행된다. 다음 firebase-tools에서 사라지면 이 줄을 지운다.
 - 🟢 **라이브 = `2a50e7c`**(PR #24 병합, 11/24): CI · Deploy Backend 45339062237 성공, 함수 넷(`voiceCinema` · `cleanupAfterCutoff` · `keepWarm` · `feedbackMaintenance`) ACTIVE · 런타임 nodejs26. `version.json` · 함수 `GET /` 모두 `2a50e7c`, 화면 번들 `main-DT4aBg-e.js` 그대로(화면 캐시 변화 없음), `/upload` 403 · OPTIONS 204. nodejs24 지정은 남기지 않았다.
 
+## 배포 판정 — 한글 이름 문서가 코드로 세어지던 것 (2026-11-29, 팀장 지시)
+
+- `deploy.yml`이 바뀐 파일 목록을 `git -c core.quotepath=false`로 받는다. 기본값에서는 `_docs/slim/판정표.md`가 따옴표 8진 표기로 나와 문서 거름망에 안 걸렸고, 문서만 올린 `47e9cc2`에도 배포가 돌았다(코드는 `2a50e7c`와 같다). 시험 `test/deploy-gate.test.js` «한글 이름 문서만 바뀌면 배포하지 않는다»(고치기 전 빨간불 확인).
+
 ## 최적화 2단계 — 저절로 읽히는 문서 덜어내기 (2026-11-29, 지시 Bumm님 · 팀장 전달, COMMON_STANDARDS §42)
 
 - `.claude/rules/app.md` 1,513줄 → 154줄. 나머지는 문장 그대로 `paths:` 규칙 파일 13개로 옮기고 `app.md`에 «파일별 규칙 목차», `AGENTS.md`에 파일 이름, 판정표 `_docs/slim/판정표.md`. 코드 · 화면 변경 없음.

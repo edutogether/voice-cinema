@@ -4,7 +4,7 @@
 import { test, expect, describe } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
-import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, readFileSync, existsSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -101,5 +101,40 @@ describe('명령으로 실행', () => {
     expect(r.code).toBe(0);
     expect(r.output).toBe(`deploy_needed=false\nsha=${B}\n`);
     expect(r.stdout).toContain('드라이런');
+  });
+});
+
+// 워크플로가 바뀐 파일 목록을 받는 git 명령을 deploy.yml에서 그대로 꺼내 임시 저장소에서 돌린다(2026-11-29).
+// git은 기본값(core.quotepath)에서 한글 파일 이름을 따옴표 8진 표기로 내어 문서 거름망에 걸리지 않는다 —
+// 다른 앱에서 문서만 바뀌었는데 배포가 돌았고, 이 저장소도 47e9cc2(_docs/slim/판정표.md)에서 그랬다.
+describe('워크플로의 바뀐 파일 목록', () => {
+  const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const yml = readFileSync(path.join(root, '.github', 'workflows', 'deploy.yml'), 'utf8');
+  const found = yml.match(/CHANGED=\$\((git .*?diff --name-only) "\$LIVE_HOSTING" "\$NOW"\)/);
+  test('한글 이름 문서만 바뀌면 배포하지 않는다', () => {
+    expect(found, 'deploy.yml에서 git diff 명령을 찾지 못했다').not.toBeNull();
+    const dir = mkdtempSync(path.join(tmpdir(), 'gate-repo-'));
+    // 이 컴퓨터의 git 설정(quotepath 등)에 기대지 않고 CI 러너처럼 기본값으로 본다
+    const env = { ...process.env, GIT_CONFIG_GLOBAL: path.join(dir, 'none'), GIT_CONFIG_NOSYSTEM: '1' };
+    const git = (...args) => {
+      const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args], { cwd: dir, env, encoding: 'utf8' });
+      expect(r.status, r.stderr).toBe(0);
+      return r.stdout.trim();
+    };
+    try {
+      git('init', '--quiet');
+      git('commit', '--quiet', '--allow-empty', '-m', 'base');
+      const base = git('rev-parse', 'HEAD');
+      mkdirSync(path.join(dir, '_docs'));
+      writeFileSync(path.join(dir, '_docs', '판정표.md'), 'x');
+      writeFileSync(path.join(dir, '안내.md'), 'x');
+      git('add', '.');
+      git('commit', '--quiet', '-m', 'docs');
+      const changed = git(...found[1].split(' ').slice(1), base, git('rev-parse', 'HEAD')).split('\n');
+      const r = decideDeploy({ now: B, tip: B, ci: 'success', live: 라이브(L), changed });
+      expect(r.deploy, r.reason).toBe(false);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
