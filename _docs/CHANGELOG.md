@@ -5,6 +5,11 @@
   🟡 firebase-tools 15.37.0은 nodejs26을 아직 «beta»로 표시해 배포 때 «Preview» 경고를 낸다(실제 GA는 Google 노트) — 경고만 나고 배포는 진행된다. 다음 firebase-tools에서 사라지면 이 줄을 지운다.
 - 🟢 **라이브 = `2a50e7c`**(PR #24 병합, 11/24): CI · Deploy Backend 45339062237 성공, 함수 넷(`voiceCinema` · `cleanupAfterCutoff` · `keepWarm` · `feedbackMaintenance`) ACTIVE · 런타임 nodejs26. `version.json` · 함수 `GET /` 모두 `2a50e7c`, 화면 번들 `main-DT4aBg-e.js` 그대로(화면 캐시 변화 없음), `/upload` 403 · OPTIONS 204. nodejs24 지정은 남기지 않았다.
 
+## 최적화 2단계 — 저절로 읽히는 문서 덜어내기 (2026-11-29, 지시 Bumm님 · 팀장 전달, COMMON_STANDARDS §42)
+
+- `.claude/rules/app.md` 1,513줄 → 154줄. 나머지는 문장 그대로 `paths:` 규칙 파일 13개로 옮기고 `app.md`에 «파일별 규칙 목차», `AGENTS.md`에 파일 이름, 판정표 `_docs/slim/판정표.md`. 코드 · 화면 변경 없음.
+- 확인: 옛 `app.md`의 빈 줄 아닌 1,394줄 모두 새 파일에 있음 · 전수 시험 427문제 줄이기 전 422 → 줄인 뒤 426, 퇴보 0(문제 · 결과는 `D:\Projects\_shared\ops\doc-slim\voice-cinema-*`). 푸시는 팀장 승인으로 따로.
+
 ## 의존성 안정 최신판으로 올림 (2026-11-19, 지시 Bumm님 · 팀장 전달, COMMON_STANDARDS §36)
 
 - 루트: react · react-dom 19.3.0 → 19.3.1, vite 8.3.5 → 8.3.8, vitest 5.0.5 → 5.1.1, @vitejs/plugin-react 6.1.1 → 6.3.0, subset-font 2.7.0 → 2.9.0, @types/node 26.5.0 → 26.6.6.
