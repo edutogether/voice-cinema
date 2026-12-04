@@ -5,6 +5,10 @@
   🟡 firebase-tools 15.37.0은 nodejs26을 아직 «beta»로 표시해 배포 때 «Preview» 경고를 낸다(실제 GA는 Google 노트) — 경고만 나고 배포는 진행된다. 다음 firebase-tools에서 사라지면 이 줄을 지운다.
 - 🟢 **라이브 = `2a50e7c`**(PR #24 병합, 11/24): CI · Deploy Backend 45339062237 성공, 함수 넷(`voiceCinema` · `cleanupAfterCutoff` · `keepWarm` · `feedbackMaintenance`) ACTIVE · 런타임 nodejs26. `version.json` · 함수 `GET /` 모두 `2a50e7c`, 화면 번들 `main-DT4aBg-e.js` 그대로(화면 캐시 변화 없음), `/upload` 403 · OPTIONS 204. nodejs24 지정은 남기지 않았다.
 
+## 화면 편집판을 저장소 안으로 (2026-12-04, 지시 Bumm님 · 팀장 전달, File Organizer R-104)
+
+- `C:Users817beDocumentsc-editor`(10/23 화면 편집판)의 도구 원본 — `server.mjs` · `editor/`(editor.js · inject.js · editor.css · index.html) · `읽어 주세요.txt` · `편집판 열기.cmd` — 을 `tools/editor/`로 가져왔다. 앱 빌드 사본(`app/`)은 가져오지 않고 서버가 저장소의 `dist/`를 보여 주게 경로만 바꿨다(열기 전 `npm run build`). 앱 코드 · 화면 변경 없음, `eslint.config.mjs`에 이 도구용 두 블록을 더했다.
+
 ## 배포 판정 — 한글 이름 문서가 코드로 세어지던 것 (2026-11-29, 팀장 지시)
 
 - `deploy.yml`이 바뀐 파일 목록을 `git -c core.quotepath=false`로 받는다. 기본값에서는 `_docs/slim/판정표.md`가 따옴표 8진 표기로 나와 문서 거름망에 안 걸렸고, 문서만 올린 `47e9cc2`에도 배포가 돌았다(코드는 `2a50e7c`와 같다). 시험 `test/deploy-gate.test.js` «한글 이름 문서만 바뀌면 배포하지 않는다»(고치기 전 빨간불 확인).

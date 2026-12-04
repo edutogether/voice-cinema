@@ -123,6 +123,26 @@ export default [
     },
   },
   {
+    // 화면 편집판(tools/editor) — server.mjs는 Node에서, editor/*.js는 앱 화면을 편집하는 브라우저 스크립트다.
+    files: ['tools/editor/server.mjs'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      globals: { process: 'readonly', console: 'readonly', URL: 'readonly' },
+    },
+  },
+  {
+    files: ['tools/editor/editor/*.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'script',
+      globals: {
+        window: 'readonly', document: 'readonly', navigator: 'readonly', URL: 'readonly', Blob: 'readonly',
+        MutationObserver: 'readonly', setTimeout: 'readonly', console: 'readonly',
+      },
+    },
+  },
+  {
     // 루트 유닛테스트(계약 검사)
     files: ['test/**/*.js'],
     languageOptions: {
