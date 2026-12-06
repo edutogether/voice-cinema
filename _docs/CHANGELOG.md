@@ -1,3 +1,8 @@
+## 검사가 오늘 날짜에 기대던 것 — 시계 고정 (2026-12-06, 지시 팀장 · Bumm님)
+
+- 2e26ed8 push 뒤 CI가 빨개져 Deploy Backend가 건너뛰어졌다. 원인은 편집 도구가 아니라 **12/1 00:00(KST) 보관 기한이 지나 `/mail`이 410을 돌려주는데 «접수 기간» 시험이 실제 날짜를 쓰던 것**(유닛 8 · E2E `web-mail` 3). 앱 동작(기한 뒤 410 · 맡긴 것 삭제, R-56)은 그대로다.
+- 고침: `functions/test/mail-handler.test.js` · `mail-rate-limit.test.js`는 Date만 2026-11-20으로 고정(기한 뒤 410은 마지막 시험이 따로 본다), `e2e/web-mail.spec.js`는 `page.clock.install`로 같은 날에 맞춘다(시간은 흐른다 · 기한 시험은 자기 시계). 시험을 지우거나 건너뛰지 않았다.
+
 ## Functions 런타임 24 → 26 (2026-11-24, 지시 Bumm님, COMMON_STANDARDS §36)
 
 - Cloud Functions nodejs26이 2026-11-23 정식(GA)이 되어(Google Cloud 릴리스 노트) `functions/package.json` `engines.node`를 24 → 26으로 올렸다(`firebase.json`에는 `runtime`이 없다). 이전 판 프리즈 태그 `voice-cinema-freeze-20261124-pre-nodejs26`.

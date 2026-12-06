@@ -34,6 +34,9 @@ beforeAll(async () => {
 afterAll(async () => { await new Promise((resolve) => server.close(resolve)); });
 
 beforeEach(() => {
+  // 보관 기한(2026-12-01 00:00 KST) 전의 날로 시계를 고정한다 — 실제 날짜가 기한을 넘어도 «접수 기간» 시험이 흔들리지 않게(마지막 시험이 기한 뒤를 따로 본다)
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-11-20T12:00:00+09:00'));
   있는파일.clear();
   있는파일.add(`dubs/${OBJECT}`);
   process.env.RESEND_API_KEY = KEY;

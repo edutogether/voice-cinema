@@ -20,6 +20,13 @@ const CONDITIONS = [
   '크롬 기록(사이트 데이터)을 지우면 보내기 전 영화도 지워져요.',
 ];
 
+// 보관 기한(2026-12-01 00:00 KST) 전의 날로 시계를 맞춘다 — 실제 날짜가 기한을 넘으면 앱이 맡긴 것을 지워 시험이 흔들린다(시간은 그대로 흐른다).
+// 기한 시험은 자기 시계를 따로 맞추므로 건너뛴다
+test.beforeEach(async ({ page }, testInfo) => {
+  if (testInfo.title.startsWith('2026-12-01')) return;
+  await page.clock.install({ time: new Date('2026-11-20T12:00:00+09:00') });
+});
+
 // 더빙 한 번(약 31초) · 합성 · App Check 대기(업로드와 메일에 한 번씩)까지 넉넉히
 test.describe.configure({ timeout: 180000 });
 
