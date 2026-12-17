@@ -20,7 +20,7 @@ app.md에서 문장 그대로 옮긴 규칙이다(2026-11-29 최적화 2단계).
 - 🟠 **미리보기 채널 주소(`voice-cinema--<채널>.web.app`)에서는 업로드가 늘 막힌다** — 서버 허용 출처(`ALLOWED_ORIGINS`)에 없어서다.
   10/20 대표님 아이폰 시험의 «클라우드 업로드 실패»가 이것이었다(서버 기록: 미리보기 주소에서 OPTIONS 3번, POST 0번 — 같은 날 실제 주소의
   PC 업로드는 200). 그래서 그 주소의 실패 화면은 «미리보기 주소에서는 QR을 만들 수 없어요…»라고 알린다(`src/logic.ts`의 `isPreviewChannel`).
-  업로드를 확인하려면 실제 주소에서 한다. 서버 기록은 `npx firebase-tools@15.37.0 functions:log --only voiceCinema --json`으로 본다
+  업로드를 확인하려면 실제 주소에서 한다. 서버 기록은 `npx firebase-tools@16.0.1 functions:log --only voiceCinema --json`으로 본다
 ### 완성 화면 — 휴대폰 완성 · 다른 더빙하기
 - 🟠 **휴대폰 완성 화면은 QR 대신 «그 자리에서 보기 · 내 폰에 저장하기»다**(11/9 시안 · Bumm님 «모바일은 QR 말고 저장하기», 11/13 라이브 — `Result.tsx`의 `.for-phone`,
   휴대폰은 `data-fit` `phone` · `none`) — 자기 화면의 QR은 찍을 수 없다. 포스터의 ▶를 누르면 그 자리에서 완성 영화가 흐르고(`video.poster-movie`, 위 MA «검은 띠 (가)»),

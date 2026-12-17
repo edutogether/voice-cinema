@@ -18,7 +18,7 @@ app.md에서 문장 그대로 옮긴 규칙이다(2026-11-29 최적화 2단계).
 
 ### 배포 · 의존성 — firebase-tools · overrides
 - 🟠 **firebase-tools를 `package.json` · `package-lock.json`에 다시 넣지 말 것**(2026-11-01 Bumm님 결정, `_shared/CONVENTIONS.md` §3.7) —
-  쓰는 자리에서 정확한 판을 박아 `npx --yes firebase-tools@15.37.0`로 부른다(`@latest` · 범위 금지). 잠금 파일에 두면 firebase-tools가 끌고 오는
+  쓰는 자리에서 정확한 판을 박아 `npx --yes firebase-tools@16.0.1`로 부른다(`@latest` · 범위 금지). 잠금 파일에 두면 firebase-tools가 끌고 오는
   고친 판 없는 옛 minimatch(3 · 5 · 6 · 9) 때문에 Dependabot 경고가 닫히지 않는다(11판으로 덮어쓰면 배포가 깨진다). 빼자 루트 `npm audit`가 26건 → 5건이 됐다
   (남은 5건은 eslint의 minimatch 하나 — 11/1 eslint 덮어쓰기로 0건, 11/14 eslint 10.15가 스스로 minimatch 11을 써서 덮어쓰기를 뺐다).
   - deploy 잡은 auth **전**에 `npx --yes firebase-tools@<판> --version`으로 받아 두고, auth 뒤 배포 두 줄이 같은 판을 다시 부른다 — 두 번째 부름은
@@ -26,7 +26,7 @@ app.md에서 문장 그대로 옮긴 규칙이다(2026-11-29 최적화 2단계).
     받기가 auth 앞인지, 잠금 파일에 없는지를 검사한다(다섯 가지로 일부러 틀리게 해 빨간불 확인)
   - **대가(알고 고른 것)**: CLI의 하위 의존성은 실행할 때마다 정해지고 Dependabot이 추적하지 않는다. 2026-10-09에 잠금 파일로 옮긴 이유(«자격증명을
     깐 뒤 잠기지 않은 하위 의존성을 받는다»)는 받기를 auth 앞에 두는 것으로 절반만 남겼다. 판을 올릴 때는 `deploy.yml`의 세 줄을 함께 바꾼다
-  - 로컬에서도 같은 판으로 부른다: `npx firebase-tools@15.37.0 <명령>`(이 저장소 폴더 안에서 — `firebase.json`을 읽는다)
+  - 로컬에서도 같은 판으로 부른다: `npx firebase-tools@16.0.1 <명령>`(이 저장소 폴더 안에서 — `firebase.json`을 읽는다)
 - 🟢 **의존성 덮어쓰기(`overrides`) 셋을 2026-11-14에 뺐다 — 판을 올리자 덮어쓸 대상이 트리에서 사라졌다**(지시 Bumm 11/14, 팀장 전달 — eslint 10.15 · @playwright/test 1.65.1 · firebase-admin 14.5.1)
   - functions `"uuid": "^11.1.1"`(9/10, moderate 6건) · `"rimraf": { "glob": "^14.0.3" }`(11/1, Dependabot #31 · #32) — firebase-admin 14.5.1이 `@google-cloud/storage` 8.4.0 · `@google-cloud/firestore` 9.4.1 ·
     google-gax 6.17.0을 데려오며 uuid · glob · rimraf · minimatch가 functions 트리에서 모두 빠졌다(`npm ls uuid glob rimraf minimatch` 비어 있음). 옛 사정: uuid 9는 storage 7 → teeny-request 9,
