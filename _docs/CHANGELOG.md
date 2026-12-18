@@ -1,3 +1,9 @@
+## 보안 경고 0건 · functions 부품 최신판 (2026-12-18, 지시 팀장 · §36)
+
+- `npm audit fix`(강제 없음)로 `cross-spawn` 7.1.2 · `minimatch` 11.0.17 · `websocket-driver` 0.8.3 이상으로 올렸다 — 판을 낮춘 부품 없음, `overrides` 불필요. functions는 `firebase-admin` 14.7.0 · `firebase-functions` 7.4.1 · `vitest` 5.1.2. 이전 판 프리즈 태그 `voice-cinema-freeze-20261218-pre-deps-audit`.
+- 🟢 **라이브 = `c5f3ffe`**: CI 50197161137 · Deploy Backend 50205701829 성공, 403 0건, 첫 화면 200 · `version.json` · 함수 `GET /` 모두 `c5f3ffe` · 인증 없는 `/upload` 403. «outdated firebase-functions» 경고는 사라졌고 Node.js 26 «Preview» 경고만 남았다.
+- 경고 전 → 후: Dependabot 열린 9건(critical 1 · high 7 · low 1) → 0건, `npm audit` 루트 2건 · functions 1건 → 둘 다 0건.
+
 ## firebase-tools 15.37.0 → 16.0.1 (2026-12-18, 지시 팀장 · Bumm님 «⭐더하고 올려», COMMON_STANDARDS §36)
 
 - `deploy.yml`의 `npx --yes firebase-tools@…` 세 줄을 16.0.1로 올렸다(R-72). CI 배포 계정의 `roles/serviceusage.serviceUsageConsumer`는 팀장이 넣었고 세션은 읽어서 확인만 했다. 이전 판 프리즈 태그 `voice-cinema-freeze-20261218-pre-fbtools16-ci`.
