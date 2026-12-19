@@ -1,3 +1,8 @@
+## 종합감사 후속 병합 · 전 항목 10/10 (2026-12-20, 지시 팀장 · 대표님 12/20)
+
+- 편집 서버 깨진 주소(`/%`) 400 응답 + 시험(R-73) · 시험 린트 오류 3건 · `kakaoEscape.ts` 빈 catch 까닭 · HANDOFF 12/1 자동삭제 확인(`삭제 122개 · 실패 0개`) · `actions/setup-node` 7.2.0 · `google-github-actions/auth` v3.1.0. 화면 · 영상 · 문구 변경 없음. 되돌릴 자리 태그 `voice-cinema-freeze-20261220-pre-audit-merge`, 프리즈 태그 `voice-cinema-freeze-20261220-audited-100`.
+- 🟢 **라이브 = `f35e591`**: PR 28 CI 6개 초록 · master CI 50509799502 · Deploy Backend 50516072793 성공, 403 0건(auth v3.1.0 첫 실행 정상), `version.json` · 함수 `GET /` 모두 `f35e591`, 첫 화면 200, 인증 없는 `/upload` 403. 세션 브라우저로 첫 화면 · 장면 고르기 · 녹음실 진입 · 영상 재생(소리 끔) 확인.
+
 ## 루트 개발 도구 9개 최신판 (2026-12-18, 지시 팀장 · R-8 · §36)
 
 - 올린 것: `@playwright/test` 1.65.1 → 1.66.1 · `@types/node` 26.5.0 → 26.6.12 · `@types/react` 19.3.0 → 19.3.4 · `@vitejs/plugin-react` 6.1.1 → 6.3.1 · `eslint` 10.15.0 → 10.17.0 · `subset-font` 2.7.0 → 2.10.0 · `typescript` 7.0.2 → 7.1.2 · `vite` 8.3.5 → 8.4.4 · `vitest` 5.0.5 → 5.1.2. 이전 판 프리즈 태그 `voice-cinema-freeze-20261218-pre-devtools-latest`.
