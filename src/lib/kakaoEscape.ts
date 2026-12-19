@@ -42,7 +42,9 @@ function alreadyTried(): boolean {
 function markTried(): void {
   try {
     sessionStorage.setItem(TRIED_KEY, '1');
-  } catch {}
+  } catch {
+    // 저장소가 막힌 브라우저(사생활 보호 등)는 «한 번 넘겼다» 표시를 못 남긴다 — 넘김이 되풀이될 수 있어도 앱은 그대로 열려야 하므로 무시한다
+  }
 }
 
 /** 카카오톡에서 넘어온 주소의 넘김 표시(?vc-open=…)를 지운다 — 주소 칸 · 공유 · 새로고침에 남지 않게. 페이지를 다시 읽지 않는다. */

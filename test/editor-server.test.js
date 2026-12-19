@@ -3,6 +3,8 @@ import { test, expect } from 'vitest';
 import net from 'node:net';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import process from 'node:process';
+import { setTimeout, clearTimeout } from 'node:timers';
 import { fileURLToPath } from 'node:url';
 
 const SERVER = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'tools', 'editor', 'server.mjs');
