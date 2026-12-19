@@ -38,7 +38,8 @@ function send(res, file, req) {
 }
 
 const server = http.createServer((req, res) => {
-  const p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  let p;   // 깨진 주소(`/%` 등)는 400 — 예외로 서버가 꺼지지 않게(12/19)
+  try { p = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400); res.end(); return; }
   if (p === '/' && req.headers['sec-fetch-dest'] === 'document') {   // 짧은 주소로 바로 들어오면 편집판으로 — 앱은 편집판 안(iframe)에서만 연다(2026-10-24 Bumm님이 앱 화면만 보고 헷갈리심)
     res.writeHead(302, { location: '/__editor/' });
     res.end();

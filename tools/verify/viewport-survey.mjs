@@ -342,7 +342,8 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 // dist 폴더를 받으면 127.0.0.1의 작은 서버로 연다 — 영상을 앞뒤로 옮기므로 Range를 받는다
 function serve(root) {
   const server = http.createServer((req, res) => {
-    const clean = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    let clean;   // 깨진 주소는 400 — 서버가 꺼지지 않게(12/19)
+    try { clean = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400); res.end(); return; }
     const file = path.join(root, clean.endsWith('/') ? clean + 'index.html' : clean);
     if (!file.startsWith(root) || !fss.existsSync(file) || fss.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
     const size = fss.statSync(file).size, type = TYPES[path.extname(file)] || 'application/octet-stream';
