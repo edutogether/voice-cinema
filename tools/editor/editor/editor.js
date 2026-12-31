@@ -120,7 +120,7 @@
     status(`${c.label} ${c.w}×${c.h} · ${screenName(screen)} 여는 중…${screen === 'saving' || screen === 'result' || screen === 'fallback' ? ' (영화 합성까지 30초쯤)' : ''}`);
     app.onload = null;
     const page = screen === 'privacy' ? '/privacy.html' : '/';
-    await new Promise((r) => { app.onload = r; app.src = `${page}?__class=${cls}&__screen=${screen}&t=${Date.now()}`; });
+    await new Promise((r) => { app.onload = r; app.src = `${page}?__class=${encodeURIComponent(cls)}&__screen=${encodeURIComponent(screen)}&t=${Date.now()}`; });
     try {
       const note = (await drive()) || '';
       if (FREEZE.has(screen) && mode === 'edit') win().__vcFreeze?.();
