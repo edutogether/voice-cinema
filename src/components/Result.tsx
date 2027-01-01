@@ -20,7 +20,7 @@ type Stage =
   | { kind: 'sample' }
   | { kind: 'merging' }
   | { kind: 'uploading' }
-  | { kind: 'cloud'; qr: string; url: string; blob: Blob }
+  | { kind: 'cloud'; qr: string; url: string; blob: Blob; savedAt: number }
   | { kind: 'fallback'; blob: Blob }
   | { kind: 'mail'; blob: Blob }
   | { kind: 'error' };
@@ -50,8 +50,13 @@ const onPhone = () => !IN_INSTALLER && ['phone', 'none'].includes(document.docum
 const PREVIEW = isPreviewChannel(window.location.hostname);
 // «다시 제작하기»가 연결이 없어 올리기를 건너뛸 때도 «다시 만드는 중…»을 이만큼은 보인다 — 누른 것이 받아들여졌다는 표시
 const RETRY_MIN_MS = 800;
-// 서버의 영화가 남아 있는 마지막 날 — 자동 삭제(2026-12-01 00:00 KST, functions의 CUTOFF_DATE와 같은 MAIL_PURGE_AT)의 전날
-const LAST_DAY = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric' }).format(new Date(MAIL_PURGE_AT - 1));
+// 보관 안내 — 자동 삭제(2026-12-01 00:00 KST, functions의 CUTOFF_DATE와 같은 MAIL_PURGE_AT) 전에 올린 영화는 11월 30일까지,
+// 그 뒤에 올린 것은 매일 자정에 지우므로 올린 그날까지다. savedAt은 올리기를 시작한 때 — 자정을 걸치면 이른 날짜를 말한다.
+const DAY = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric' });
+const afterPurge = (at: number) => at >= MAIL_PURGE_AT;
+const retention = (savedAt: number) => afterPurge(savedAt)
+  ? `이 영화는 ${DAY.format(savedAt)}까지만 보관돼요`
+  : `이 영화는 ${DAY.format(MAIL_PURGE_AT - 1)}까지 보관돼요`;
 // 아이폰 · 아이팟(데스크톱 사이트로 보이는 아이패드 포함) — «내 폰에 저장하기»는 공유 창(«비디오 저장»)으로 사진 앱에 넣는다
 const IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
@@ -110,8 +115,9 @@ export function Result({ active, job, onHome, onBack }: Props) {
       }
       if (cancelled) return;
       // 올리지 못했을 때(네트워크 장애): PC · 패드 · 설치판은 담임교사 메일 칸, 휴대폰은 이 기기에 저장(11/8 Bumm님, 팀장 전달).
+      // 12/1 뒤에는 메일을 보낼 수 없어(서버 410 · 보관분 삭제) 모든 기기가 이 기기에 저장이다.
       // 미리보기 주소는 서버가 받지 않아(허용 출처 밖) 맡겨 두어도 영영 보내지지 않는다 — 이 기기에 저장으로 간다.
-      const cannotUpload = () => finish(PREVIEW || onPhone() ? { kind: 'fallback', blob: merged } : { kind: 'mail', blob: merged });
+      const cannotUpload = () => finish(PREVIEW || onPhone() || afterPurge(Date.now()) ? { kind: 'fallback', blob: merged } : { kind: 'mail', blob: merged });
       // 인터넷이 아예 없으면 올리지 않는다 — App Check 대기(20초)를 세 번 대기 화면으로 보내지 않고
       // 바로 장애 화면으로 간다(10/27 설치판, 오프라인일 때는 정직하게 안내).
       if (!isOnline()) {
@@ -119,9 +125,10 @@ export function Result({ active, job, onHome, onBack }: Props) {
         return;
       }
       setStage({ kind: 'uploading' });
+      const savedAt = Date.now();
       const url = await uploadMovie(merged, job.genre.id);
       if (cancelled) return;
-      if (url) await finish({ kind: 'cloud', qr: makeQR(url), url, blob: merged });
+      if (url) await finish({ kind: 'cloud', qr: makeQR(url), url, blob: merged, savedAt });
       else await cannotUpload();
     })();
     return () => {
@@ -137,13 +144,14 @@ export function Result({ active, job, onHome, onBack }: Props) {
   const retry = async (blob: Blob) => {
     const forJob = job;
     setRetrying(true);
+    const savedAt = Date.now();
     const [url] = await Promise.all([
       isOnline() ? uploadMovie(blob, forJob.genre.id) : Promise.resolve(null),
       new Promise((done) => setTimeout(done, RETRY_MIN_MS)),
     ]);
     if (jobRef.current !== forJob) return;
     setRetrying(false);
-    if (url) setStage({ kind: 'cloud', qr: makeQR(url), url, blob });
+    if (url) setStage({ kind: 'cloud', qr: makeQR(url), url, blob, savedAt });
   };
 
   // 휴대폰 완성 화면(11/9 시안): 포스터를 누르면 그 자리에서 완성 영화를 튼다 — 이 기기에서 만든 파일이라 다시 받지 않는다
@@ -252,7 +260,7 @@ export function Result({ active, job, onHome, onBack }: Props) {
             {stage.kind === 'cloud' && !IN_INSTALLER && (
               <div className="phone-save" id="phoneSaveRow">
                 <button className="btn btn-lg btn-save" id="phoneSaveBtn" type="button" onClick={() => saveToPhone(stage.blob)}><ActionIcon name="download" /> 내 폰에 저장하기</button>
-                <p className="retention-note" id="retentionNote">이 영화는 {LAST_DAY}까지 보관돼요</p>
+                <p className="retention-note" id="retentionNote">{retention(stage.savedAt)}</p>
               </div>
             )}
 

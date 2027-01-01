@@ -10,6 +10,7 @@ const UPLOAD_PATTERN = '**/voiceCinema/upload';
 // «다른 더빙하기»는 흰 바탕 · 빨간 테두리다. PC · 패드는 QR 그대로다.
 for (const [width, height] of [[1440, 900], [1024, 768], [1180, 820], [768, 1024], [390, 664], [390, 724], [390, 844]]) {
   test(`${width}×${height}: 완성 화면 그림·로고·제목·단추`, async ({ page }) => {
+    await page.clock.install({ time: new Date('2026-11-20T12:00:00+09:00') });   // «11월 30일까지» — 12/1 뒤는 after-deadline.spec.js
     // SF는 11/14부터 완성본(23.5초 · 12.0초 멈춤)이라 녹음 한 번이 약 32초다
     test.setTimeout(120000);
     const phone = width <= 600;

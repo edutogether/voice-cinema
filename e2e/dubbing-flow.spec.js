@@ -12,6 +12,8 @@ const UPLOAD_PATTERN = '**/voiceCinema/upload';
 const GENRE_NAMES = ['SF', '판타지', '애니메이션', '히어로', '스릴러', '드라마', '스포츠', '뮤지컬'];
 // 장면(멈춤까지) + 문구 1초 + 3·2·1 3초 + 녹음 3~3.5초 + 녹음 확인 + 이어 재생 — 11/14 완성본은 편마다 21~30초라 한 번에 약 29~38초가 걸린다.
 const TAKE_MS = 60000;
+// 11월 30일까지의 화면(메일 칸 · «11월 30일까지 보관돼요»)을 보는 시험이 쓰는 시각 — 12/1 뒤의 화면은 after-deadline.spec.js
+const BEFORE_DEADLINE = new Date('2026-11-20T12:00:00+09:00');
 // 멈춤 시각은 장르마다 다르다(11/14 완성본 12.0 · 15.0초) — 시험 장면(SF)의 미리보기 길이에서 읽는다(e2e/scene-data.js)
 const PAUSE = scenePause(TEST_SCENE.id);
 
@@ -186,6 +188,7 @@ test.describe('녹음 → 합성 → 저장 (실사용 흐름)', () => {
   // 11/8 Bumm님 «웹도 끊기면 메일 칸을 띄움» — 연결은 됐다고 나오는데 올리기만 실패해도(부스 KT EGG의 LTE만 끊긴 때) 같은 장애로 보고
   // 담임교사 메일 칸으로 간다(PC · 패드). 보내고 지우는 흐름과 «다시 제작하기»는 e2e/web-mail.spec.js가 본다.
   test('실패 경로: 클라우드 업로드가 실패하면 다시 시도한 뒤 담임교사 메일 칸을 띄운다', async ({ page }) => {
+    await page.clock.install({ time: BEFORE_DEADLINE });
     test.setTimeout(150000); // 히어로는 11/14부터 20.6초 완성본 — 녹음 약 29초 + 합성 + 다시 시도
     let callCount = 0;
     await page.route(UPLOAD_PATTERN, (route) => {
@@ -213,6 +216,7 @@ test.describe('녹음 → 합성 → 저장 (실사용 흐름)', () => {
   // 메일 대기열을 쓸 수 없는 브라우저(IndexedDB 없음)도 PC · 패드에서는 «이 기기에 저장»을 띄우지 않는다(11/9 — 휴대폰에서만).
   // 장애 화면에 남아 «다시 제작하기»를 기다린다(맡기지 못하는 경우는 e2e/web-mail.spec.js «저장소를 막아…»).
   test('메일 대기열을 쓸 수 없는 PC 브라우저도 «이 기기에 저장» 없이 장애 화면을 띄운다', async ({ page }) => {
+    await page.clock.install({ time: BEFORE_DEADLINE });
     await page.addInitScript(() => Object.defineProperty(window, 'indexedDB', { configurable: true, value: undefined }));
     let callCount = 0;
     await page.route(UPLOAD_PATTERN, (route) => {
@@ -383,6 +387,7 @@ test.describe('휴대폰에서 직접 체험', () => {
   test.use({ viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true });
 
   test('저장되면 QR 대신 영화를 그 자리에서 틀고, «내 폰에 저장하기»는 이 기기에 내려받는다(안드로이드)', async ({ page }) => {
+    await page.clock.install({ time: BEFORE_DEADLINE });
     await finishOnPhone(page);
     await expect(page.locator('#qrbox')).toBeHidden();
     await expect(page.locator('#openMovieBtn')).toHaveCount(0);
