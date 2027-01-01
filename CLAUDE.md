@@ -74,6 +74,7 @@ CSP도 ffmpeg.wasm(Worker+WebAssembly+`blob:`) · MediaRecorder(`blob:` 재생) 
   **저장 이름은 서버가 정한다**(클라이언트 이름에서는 장르만 쓴다). 🟠 함수 메모리 512MiB · `concurrency: 1`을 되돌리지 말 것(app.md — 11/14 완성본 업로드로 256MiB가 넘쳤다).
 - **레이트리밋에는 `app.set('trust proxy', 1)`이 반드시 필요하다.** 없으면 Cloud Run 뒤에서 모든 클라이언트가 한 IP로 뭉친다. **값은 꼭 `1`** — `true`면 `X-Forwarded-For`를 지어내 레이트리밋을 무력화한다(재현 · 검증됨).
 - **QR을 만들지 못하면**(최대 3번 — `src/config.ts`의 `MAX_UPLOAD_ATTEMPTS`) PC · 패드 · 설치판은 담임교사 메일 칸, **휴대폰만 기기에 직접 다운로드**한다(2026-11-09 Bumm님). 두 화면 다 «다시 제작하기»로 다시 올려 본다.
+  - 🟠 **2026-12-01부터는** 서버가 메일을 받지 않으므로 모든 기기가 «이 기기에 저장»이고, 휴대폰 보관 안내는 올린 날짜다(R-74).
   **기기에 내려받은 파일은 자동 삭제 대상이 아니다** — 화면의 «선생님께: 이 기기에 저장된 영화는 자동으로 지워지지 않아요. 학생에게 전달한 뒤 꼭 지워 주세요.»를 지우지 말 것.
 - **영상 코덱은 반드시 H.264.** H.265/HEVC는 브라우저에서 화면이 검게 나온다.
 - **Storage `dubs/`는 학생 완성본이 들어가는 운영 경로다.** 🟠 **"지워야 한다"고 올리기 전에 안을 먼저 본다** — `gcloud storage ls gs://inky-voice-cinema.firebasestorage.app/dubs/ --account=edutogether2015@gmail.com`

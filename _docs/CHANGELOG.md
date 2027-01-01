@@ -1,3 +1,10 @@
+## 12/1 뒤 보관 안내 · 메일 칸을 사실대로, 분기 감사 배포 (2027-01-01, 지시 팀장 · 대표님 1/1 «배포해»)
+
+- voice-cinema#30(감사 고침: minimatch · vite · 편집판 CodeQL · 옛 장르 id 제거) · voice-cinema#31(12/1 뒤 휴대폰 보관 안내는 올린 날짜, PC · 패드는 «이 기기에 저장», 처리방침 두 문장 — R-74).
+- 🟢 **라이브 = `6229a01`**: PR 검사 · master CI · Deploy Backend 성공, `version.json` · 함수 `GET /` 일치. Dependabot · CodeQL · secret 열린 경고 0건.
+- 라이브 직접 확인(업로드는 가로챔): 휴대폰 «1월 1일까지만», PC «이 기기에 저장», 처리방침 두 문장. **못 본 것**: 실제 업로드 · QR(자동화는 App Check에 막힘), 버킷 soft delete · 서버 기록의 IP(gcloud 로그인 만료).
+- 개인정보 9/10 → 10/10 (전 항목 10/10). 되돌릴 자리: `voice-cinema-freeze-20270101-pre-audit-deploy`(`f35e591`).
+
 ## 분기 결산 감사 (2027-01-01, 지시 팀장 · COMMON_STANDARDS §4~§7)
 
 - 고친 것(가지 `work`, **아직 라이브 아님**): 개발 도구 `minimatch` 11.0.31(보통 2건 → `npm audit` 0건) · `vite` 8.4.6 · `@vitejs/plugin-react` 6.4.0 · 화면 편집판 CodeQL 경보(`editor.js` 주소 값 인코딩) · 옛 1.0 장르 목록 삭제(`functions/validate.js`, 예정돼 있던 것).
